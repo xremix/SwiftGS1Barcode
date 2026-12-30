@@ -6,12 +6,12 @@ A GS1 Barcode Library and Parser written in Swift
 [![iOS](https://img.shields.io/badge/iOS-15.0%2B-1b7cb9.svg)](https://img.shields.io/badge/iOS-15.0%2B-1b7cb9.svg)
 [![macOS](https://img.shields.io/badge/macOS-Yes-1b7cb9.svg)](https://img.shields.io/badge/iOS-9.0%2B-1b7cb9.svg)
 [![Linux](https://img.shields.io/badge/Linux-Yes-1b7cb9.svg)](https://img.shields.io/badge/iOS-9.0%2B-1b7cb9.svg)
-[![Code Coverage](https://img.shields.io/badge/Code%20Coverage-97%25-green.svg)](https://img.shields.io/badge/Code%20Coverage-97%25-green.svg)
+[![Code Coverage](https://img.shields.io/badge/Code%20Coverage-81%25-green.svg)](https://img.shields.io/badge/Code%20Coverage-81%25-green.svg)
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/xremix/SwiftGS1Barcode/master/LICENSE)
 [![Build Status](https://github.com/xremix/SwiftGS1Barcode/actions/workflows/ci.yml/badge.svg)](https://github.com/xremix/SwiftGS1Barcode/actions/workflows/ci.yml)
 
 A Library to parse GS1 Barcode strings into a object and allows an easy access to the properties that a GS1 Barcode can have.  
-Supported is a large set of common Application Identifiers (GS1 Barcodes), but it can be easily extended on the fly to support any identifier needed.
+All GS1 Application Identifiers are supported and it can be easily extended on the fly to support any identifier needed.
 
 **Contributions are most welcome.**
 
@@ -23,26 +23,36 @@ Parsing is as simple as
 ```Swift
 import SwiftGS1Barcode
 // ...
-let gs1Barcode = "01101234670417283002\u{1D}1721103110S123456"
-let barcode = GS1Barcode(raw: gs1Barcode)
-barcode.validate() // To check if you barcode is valid
+let barcode = GS1Barcode(raw: "01101234670417243002\u{1D}1721103110S123456")
 
-print(barcode.gtin) // 10123467041728
-print(barcode.countOfItems) // 2
-print(barcode.expirationDate) // 31.10.2021
-print(barcode.lotNumber) // S123456
+barcode.gtin // "10123467041724"
+barcode.countOfItems // 2
+barcode.expirationDate // 31.10.2021
+barcode.lotNumber // "S123456"
 ```
+
+Use `validate()` to check if the barcode is valid. It throws an error if the barcode could not be parsed, or if the content is wrong (e.g. the check digit of the GTIN).
+
+```Swift
+do {
+    _ = try barcode.validate()
+} catch GS1BarcodeErrors.ValidationError.invalidCheckDigit(let identifier) {
+    print("Wrong check digit in application identifier \(identifier)")
+} catch {
+    print("Invalid barcode: \(error)")
+}
+```
+
 #### Advanced Usage
 
-To seperate the parsing from initializing I'd recommend a code like
+To separate the parsing from initializing I'd recommend a code like
 
 ```Swift
 import SwiftGS1Barcode
 // ...
-let gs1BarcodeText = "01101234670417283002\u{1D}1721103110S123456"
 let barcode = GS1Barcode()
-barcode.raw = gs1BarcodeText
-_ = barcode.parse()
+barcode.raw = "01101234670417243002\u{1D}1721103110S123456"
+try barcode.parse()
 ```
 
 To parse **custom Application Identifiers** use the following code
@@ -50,12 +60,11 @@ To parse **custom Application Identifiers** use the following code
 ```Swift
 import SwiftGS1Barcode
 // ...
-let gs1BarcodeText = "90HelloWorld\u{1D}01101234670417283002\u{1D}1721103110S123456"
 let barcode = GS1Barcode()
-barcode.applicationIdentifiers["custom1"] = GS1ApplicationIdentifier("90", length: 30, type: .String, dynamicLength: true)
-barcode.raw = gs1BarcodeText
-_ = barcode.parse()
-print(barcode.applicationIdentifiers["custom1"]!.stringValue)
+barcode.applicationIdentifiers["custom1"] = GS1ApplicationIdentifier("90", length: 30, type: .AlphaNumeric, dynamicLength: true)
+barcode.raw = "90HelloWorld\u{1D}01101234670417243002\u{1D}1721103110S123456"
+try barcode.parse()
+barcode.applicationIdentifiers["custom1"]?.stringValue // "HelloWorld"
 ```
 To see some samples, of how to set up Application Identifiers check out the [GS1Barcode Class](https://github.com/xremix/SwiftGS1Barcode/blob/master/SwiftGS1Barcode/GS1Barcode.swift#L19)
 
@@ -304,7 +313,7 @@ The following properties are currently supported:
 You can add custom application identifiers by adding them to the key / value dictionary:
 ```Swift
 let barcode = GS1Barcode()
-barcode.applicationIdentifiers["custom1"] = GS1ApplicationIdentifier("90", length: 30, type: .String, dynamicLength: true)
+barcode.applicationIdentifiers["custom1"] = GS1ApplicationIdentifier("90", length: 30, type: .AlphaNumeric, dynamicLength: true)
 ```
 They'll automatically get parsed by the `parse()` function.  
 **You can also simply contribute by yourself and add them to the `GS1BarcodeParser.swift` class**, or open an [issue](https://github.com/xremix/SwiftGS1Barcode/issues/new) if there is something missing for you.
