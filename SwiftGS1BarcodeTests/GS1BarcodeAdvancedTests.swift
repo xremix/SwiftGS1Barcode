@@ -239,6 +239,31 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
         assertInvalid("310212A456", .invalidValue(identifier: "310"))
     }
     
+    func testValidationErrorsReturnsAllErrors(){
+        // Wrong check digit, month 13 and letters in the count
+        XCTAssertEqual(GS1Barcode(raw: "01123456789012341725134530AB").validationErrors, [
+            .invalidCheckDigit(identifier: "01"), .invalidValue(identifier: "17"), .invalidValue(identifier: "30")
+        ])
+        // General errors are returned together with the errors of the content
+        XCTAssertEqual(GS1Barcode(raw: "011234567890123410A$B\u{1D}88").validationErrors, [
+            .unallowedCharacter, .parseUnsucessfull, .invalidCheckDigit(identifier: "01")
+        ])
+        // Two errors in the same application identifier
+        XCTAssertEqual(GS1Barcode(raw: "0112A").validationErrors, [
+            .invalidLength(identifier: "01"), .invalidValue(identifier: "01")
+        ])
+    }
+    
+    func testValidationErrorsWithoutFollowUpErrors(){
+        XCTAssertEqual(GS1Barcode(raw: "011234").validationErrors, [.invalidLength(identifier: "01")])
+        XCTAssertEqual(GS1Barcode(raw: "1725").validationErrors, [.invalidLength(identifier: "17")])
+        XCTAssertEqual(GS1Barcode(raw: "01ABCDEFGHIJKLMN").validationErrors, [.invalidValue(identifier: "01")])
+        XCTAssertEqual(GS1Barcode(raw: "2531234").validationErrors, [.invalidLength(identifier: "253")])
+        XCTAssertEqual(GS1Barcode().validationErrors, [.barcodeNil])
+        XCTAssertEqual(GS1Barcode(raw: "").validationErrors, [.barcodeEmpty])
+        XCTAssertEqual(GS1Barcode(raw: "0112345678901231").validationErrors, [])
+    }
+    
     func testValidationDate(){
         for raw in ["17251345", "17250001", "17250230", "17250431"]{
             assertInvalid(raw, .invalidValue(identifier: "17"))

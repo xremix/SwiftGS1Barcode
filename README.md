@@ -43,6 +43,13 @@ do {
 }
 ```
 
+`validate()` stops at the first error. Use `validationErrors` to get all of them. The array is empty if the barcode is valid.
+
+```Swift
+let barcode = GS1Barcode(raw: "011234567890123417251345")
+barcode.validationErrors // [.invalidCheckDigit(identifier: "01"), .invalidValue(identifier: "17")]
+```
+
 #### Advanced Usage
 
 To separate the parsing from initializing I'd recommend a code like

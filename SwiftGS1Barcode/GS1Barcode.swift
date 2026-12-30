@@ -566,26 +566,35 @@ public class GS1Barcode: NSObject, Barcode {
         return raw.substring(from: 3)
     }
     
-    /** Validating if the barcode got parsed correctly **/
-    public func validate() throws -> Bool {
-        if raw == nil{
-            throw GS1BarcodeErrors.ValidationError.barcodeNil
-        }
+    /**
+     All errors of the barcode, or an empty array if it is valid.
+     General errors come first, followed by the errors of the content, sorted by the application identifier
+     */
+    public var validationErrors: [GS1BarcodeErrors.ValidationError] {
+        guard let data = rawWithoutSymbologyIdentifier else { return [.barcodeNil] }
         // TODO check for whitespaces
-        if raw == "" {
-            throw GS1BarcodeErrors.ValidationError.barcodeEmpty
-        }
+        if raw == "" { return [.barcodeEmpty] }
+        
+        var errors = [GS1BarcodeErrors.ValidationError]()
         // GS1 character set 82: letters, digits and !"%&'()*+,-./:;<=>?_ (# is part of character set 39, used by AI 8010)
         // Umlauts, \ and @ are not part of GS1, but have always been accepted by this library
-        if rawWithoutSymbologyIdentifier!.replacingOccurrences(of: "\u{1d}", with: "").range(of: ##"^\d+[a-zA-Z0-9!"%&'()*+,\-./:;<=>?_#äöüÄÖÜ\\@]*$"##, options: .regularExpression) == nil {
-            throw GS1BarcodeErrors.ValidationError.unallowedCharacter
+        if data.replacingOccurrences(of: "\u{1d}", with: "").range(of: ##"^\d+[a-zA-Z0-9!"%&'()*+,\-./:;<=>?_#äöüÄÖÜ\\@]*$"##, options: .regularExpression) == nil {
+            errors.append(.unallowedCharacter)
         }
         if !lastParseSuccessfull{
-            throw GS1BarcodeErrors.ValidationError.parseUnsucessfull
+            errors.append(.parseUnsucessfull)
         }
-        // Custom application identifiers define their own rules. Sorted, to always throw the same error for the same barcode
+        // Custom application identifiers define their own rules. Sorted, to always return the same order for the same barcode
         for ai in filledApplicationIdentifiers.filter({ builtInKeys.contains($0.key) }).values.sorted(by: { $0.identifier < $1.identifier }) {
-            try GS1BarcodeValidator.validate(ai)
+            errors += GS1BarcodeValidator.errors(for: ai)
+        }
+        return errors
+    }
+    
+    /** Validating if the barcode got parsed correctly. Throws the first error, use validationErrors to get all of them **/
+    public func validate() throws -> Bool {
+        if let error = validationErrors.first {
+            throw error
         }
         return true
     }

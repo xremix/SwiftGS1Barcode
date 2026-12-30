@@ -27,30 +27,31 @@ struct GS1BarcodeValidator {
         "8001", "8006", "8008", "8017", "8018", "8026", "8040", "8041", "8042", "8043"
     ]
     
-    static func validate(_ ai: GS1ApplicationIdentifier) throws {
-        guard let value = ai.rawValue else { return }
+    /** Returns all errors of the application identifier. Follow-up errors are left out, e.g. a GTIN that is too short is not reported with a wrong check digit as well */
+    static func errors(for ai: GS1ApplicationIdentifier) -> [GS1BarcodeErrors.ValidationError] {
+        guard let value = ai.rawValue else { return [] }
+        var errors = [GS1BarcodeErrors.ValidationError]()
         
         // Too long values can't occur, as the parser cuts them
-        if value.isEmpty || (!ai.dynamicLength && value.count != ai.maxLength) {
-            throw GS1BarcodeErrors.ValidationError.invalidLength(identifier: ai.identifier)
+        let hasValidLength = !value.isEmpty && (ai.dynamicLength || value.count == ai.maxLength)
+        if !hasValidLength {
+            errors.append(.invalidLength(identifier: ai.identifier))
         }
         
         let isNumeric = ai.type == .Numeric || ai.type == .NumericDouble || ai.type == .Date || numericIdentifiers.contains(ai.identifier)
-        if isNumeric && !containsOnlyDigits(value) {
-            throw GS1BarcodeErrors.ValidationError.invalidValue(identifier: ai.identifier)
-        }
-        if ai.type == .Date && ai.dateValue == nil {
-            throw GS1BarcodeErrors.ValidationError.invalidValue(identifier: ai.identifier)
+        let hasValidCharacters = !isNumeric || containsOnlyDigits(value)
+        if !hasValidCharacters || (hasValidLength && ai.type == .Date && ai.dateValue == nil) {
+            errors.append(.invalidValue(identifier: ai.identifier))
         }
         
-        if let position = checkDigitPositions[ai.identifier] {
+        if hasValidLength, let position = checkDigitPositions[ai.identifier] {
             if value.count < position {
-                throw GS1BarcodeErrors.ValidationError.invalidLength(identifier: ai.identifier)
-            }
-            if !hasValidCheckDigit(value.substring(to: position)) {
-                throw GS1BarcodeErrors.ValidationError.invalidCheckDigit(identifier: ai.identifier)
+                errors.append(.invalidLength(identifier: ai.identifier))
+            } else if hasValidCharacters && !hasValidCheckDigit(value.substring(to: position)) {
+                errors.append(.invalidCheckDigit(identifier: ai.identifier))
             }
         }
+        return errors
     }
     
     /** GS1 check digit (modulo 10): Digits are weighted alternating with 3 and 1, starting with 3 next to the check digit */
