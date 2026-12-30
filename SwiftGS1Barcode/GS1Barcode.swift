@@ -62,7 +62,7 @@ public class GS1Barcode: NSObject, Barcode {
         // 390n, 391n and 394n
         "amountPayable": GS1ApplicationIdentifier("390", length: 15, type: .NumericDouble, dynamicLength: true),
         "amountPayableWithISO": GS1ApplicationIdentifier("391", length: 15, type: .NumericDouble, dynamicLength: true),
-        "percentageDiscount": GS1ApplicationIdentifier("394", length: 3, type: .NumericDouble),
+        "percentageDiscount": GS1ApplicationIdentifier("394", length: 4, type: .NumericDouble),
         // 401, 402 and 403
         "consignmentNumber": GS1ApplicationIdentifier("401", length: 30, type: .AlphaNumeric, dynamicLength: true),
         "shipmentIdentificationNumber": GS1ApplicationIdentifier("402", length: 17, type: .AlphaNumeric),

@@ -284,7 +284,7 @@ class GS1BarcodeApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
     }
 
     func testPercentageDiscount(){
-        let barcode = GS1Barcode(raw: "3941250")
+        let barcode = GS1Barcode(raw: "39410250")
         XCTAssertEqual(barcode.percentageDiscount, 25.0)
     }
     
@@ -313,7 +313,7 @@ class GS1BarcodeApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
             ("grossWeightInPounds", "3401123456"),
             ("amountPayable", "3901123456"),
             ("amountPayableWithISO", "3912840123456"),
-            ("percentageDiscount", "3941250"),
+            ("percentageDiscount", "39410250"),
             ("consignmentNumber", "401AB123"),
             ("shipmentIdentificationNumber", "40212345678901234"),
             ("routingCode", "403ROUTE1"),
