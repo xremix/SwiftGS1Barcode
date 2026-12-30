@@ -40,4 +40,11 @@ class DateTests: XCTestCase {
             XCTAssertEqual(GS1Barcode(raw: raw).expirationDate, Date.from(year: date.0, month: date.1, day: date.2), raw)
         }
     }
+    
+    func testDateIsGregorian() {
+        let components = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: GS1Barcode(raw: "17251130").expirationDate!)
+        XCTAssertEqual(components.year, 2025)
+        XCTAssertEqual(components.month, 11)
+        XCTAssertEqual(components.day, 30)
+    }
 }

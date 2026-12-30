@@ -18,8 +18,8 @@ extension Date{
         dateComponents.day = day
         
         // Create date from components
-        let userCalendar = NSCalendar.current
-        let someDateTime = userCalendar.date(from: dateComponents)
+        // Always gregorian, the calendar of the user might count the years differently (e.g. buddhist)
+        let someDateTime = Calendar(identifier: .gregorian).date(from: dateComponents)
         // Return Date
         return someDateTime! as Date
     }
