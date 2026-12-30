@@ -629,6 +629,8 @@ public class GS1Barcode: NSObject, Barcode {
                 // Removing Group Seperator from the beginning of the string
                 if(data!.startsWith("\u{1D}")){
                     data = data!.substring(from: 1)
+                    // Some scanners send a separator at the end of the barcode
+                    if data!.isEmpty { break }
                 }
                 
                 // Checking the AIs by it's identifier and passing it to the Barcode Parser to get the value and cut the data

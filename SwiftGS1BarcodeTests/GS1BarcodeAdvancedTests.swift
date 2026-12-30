@@ -267,4 +267,14 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
         assertInvalid("]d1011234567890123110LOT", .unallowedCharacter)
         assertInvalid("]d2", .unallowedCharacter)
     }
+    
+    func testSeparatorAtTheEnd(){
+        for raw in ["0112345678901231\u{1D}", "0112345678901231\u{1D}\u{1D}", "0112345678901231" + "10LOT\u{1D}"]{
+            let barcode = GS1Barcode(raw: raw)
+            XCTAssertNoThrow(try barcode.validate())
+            XCTAssertEqual(barcode.gtin, "12345678901231")
+        }
+        // A separator alone is not a barcode
+        assertInvalid("\u{1D}", .unallowedCharacter)
+    }
 }
