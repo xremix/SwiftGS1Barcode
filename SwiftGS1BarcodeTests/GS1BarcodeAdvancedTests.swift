@@ -187,4 +187,14 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
             }
         }
     }
+    
+    func testParseAgainRemovesOldValues(){
+        let barcode = GS1Barcode(raw: "10LOT1\u{1D}17251130")
+        barcode.raw = "21SERIAL"
+        XCTAssertNoThrow(try barcode.parse())
+        XCTAssertNil(barcode.lotNumber)
+        XCTAssertNil(barcode.expirationDate)
+        XCTAssertEqual(barcode.serialNumber, "SERIAL")
+        XCTAssertEqual(barcode.filledApplicationIdentifiers.count, 1)
+    }
 }

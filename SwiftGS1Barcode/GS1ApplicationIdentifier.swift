@@ -66,6 +66,17 @@ public class GS1ApplicationIdentifier: NSObject{
         self.init(identifier, length: 6, type: .Date)
     }
     
+    /** Removes all parsed values */
+    func resetValues(){
+        rawValue = nil
+        dateValue = nil
+        intValue = nil
+        doubleValue = nil
+        isoCurrencyCode = nil
+        stringValue = nil
+        decimalPlaces = nil
+    }
+    
     public var readableValue: String{
         get{
             if self.type == GS1ApplicationIdentifierType.AlphaNumeric{

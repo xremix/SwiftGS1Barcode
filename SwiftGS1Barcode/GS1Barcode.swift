@@ -604,6 +604,8 @@ public class GS1Barcode: NSObject, Barcode {
     
     public func parse() throws{
         self.lastParseSuccessfull = false
+        // Values of a previous barcode must not be mixed with the new ones
+        applicationIdentifiers.values.forEach{ $0.resetValues() }
         var data = raw
         let parsableIdentifiers = activeApplicationIdentifiers
         
