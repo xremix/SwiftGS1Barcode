@@ -1,7 +1,7 @@
 # SwiftGS1Barcode
 A GS1 Barcode Library and Parser written in Swift
 
-[![Badge w/ Version](https://cocoapod-badges.herokuapp.com/v/SwiftGS1Barcode/badge.png)](https://cocoadocs.org/docsets/SwiftGS1Barcode)
+[![Version](https://img.shields.io/github/v/tag/xremix/SwiftGS1Barcode?label=version&color=1b7cb9)](https://github.com/xremix/SwiftGS1Barcode/tags)
 [![Language](https://img.shields.io/badge/language-swift%205-1b7cb9.svg)](https://img.shields.io/badge/language-swift%205-1b7cb9.svg)
 [![iOS](https://img.shields.io/badge/iOS-15.0%2B-1b7cb9.svg)](https://img.shields.io/badge/iOS-15.0%2B-1b7cb9.svg)
 [![macOS](https://img.shields.io/badge/macOS-Yes-1b7cb9.svg)](https://img.shields.io/badge/iOS-9.0%2B-1b7cb9.svg)
@@ -15,9 +15,7 @@ Supported is a large set of common Application Identifiers (GS1 Barcodes), but i
 
 **Contributions are most welcome.**
 
-You can also find this project on [CocoaPods](https://cocoapods.org/pods/SwiftGS1Barcode) or can use Swift Package Manager.
-
-**CocoaPods** currently might be out of date. Please compare with latest version of the git tags.
+You can add it to your project with the Swift Package Manager.
 
 ## Getting started
 Parsing is as simple as
@@ -315,27 +313,10 @@ They'll automatically get parsed by the `parse()` function.
 
 ### Swift Package Manager (recommended)
 
-Open your project and Xcode and click *File -> Swift Packages -> Add Package Dependency* and enter `git@github.com:xremix/SwiftGS1Barcode.git`
+Open your project in Xcode, click *File -> Add Package Dependencies...* and enter `https://github.com/xremix/SwiftGS1Barcode.git`
 
 ### CocoaPods
-You can install [the library](https://cocoapods.org/pods/SwiftGS1Barcode) to your project by using [CocoaPods](https://cocoapods.org). Add the following code to your `Podfile`:
-```
-platform :ios, '15.0'
-use_frameworks!
-
-target 'MyApp' do
-	pod 'SwiftGS1Barcode'
-end
-```
-Alternative you can also add the direct Github source (or a different branch):
-```
-platform :ios, '15.0'
-use_frameworks!
-
-target 'MyApp' do
-	pod 'SwiftGS1Barcode', :git => 'https://github.com/xremix/SwiftGS1Barcode', :branch => 'master'
-end
-```
+CocoaPods is no longer supported. The last version published there is 0.6.7, please use the Swift Package Manager instead.
 
 ### Manually
 You can add the project as a git `submodule`. Simply drag the `SwiftGS1Barcode.xcodeproj` file into your Xcode project.  
@@ -348,9 +329,5 @@ A couple of resources, used for this project.
 https://www.gs1.org/docs/barcodes/GS1_General_Specifications.pdf
 https://www.activebarcode.de/codes/ean128_ucc128_ai.html
 https://www.gs1.at/fileadmin/user_upload/Liste_GS1_Austria_Application_Identifier.pdf
-
-#### CocoaPod
-https://www.appcoda.com/cocoapods-making-guide/
-
 
 ![Analytics](https://ga-beacon.appspot.com/UA-40522413-9/SwiftGS1Barcode/readme?pixel)

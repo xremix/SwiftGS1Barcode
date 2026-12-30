@@ -1,13 +1,10 @@
 # Deployment Steps
 
-The following steps need to be done to deploy the Library to `Github` and `Cocoapods`:
+The library is distributed with the Swift Package Manager, a release is a git tag:
 
-- Run Unit Tests
-- Lint Podfile using `pod lib lint`
-- Update Version in the **Pod Specs** `SwiftGS1Barcode.podspec`
-- Push Code to Git
+- Run Unit Tests using `swift test`
+- Update `MARKETING_VERSION` in the Xcode project
+- Push Code to Git and wait for the CI
 - Create Release on Git
-  - `git tag -a 0.5.5 -m "0.5.6"`
-  - `git push origin 0.5.6`
-- If not authenticated, run `pod trunk register EMAIL`
-- Push code to CocoaPods using `pod trunk push SwiftGS1Barcode.podspec`
+  - `git tag -a 0.7.0 -m "0.7.0"`
+  - `git push origin 0.7.0`
