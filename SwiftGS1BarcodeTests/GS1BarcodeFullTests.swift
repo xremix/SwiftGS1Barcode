@@ -22,8 +22,8 @@ class GS1BarcodeFullTests: XCTestCase {
     }
     func testFullSample2(){
         // 01 11 10 21
-        let barcode = GS1Barcode(raw: "0112345678900101\u{1D}110809061002\u{1D}21027-32")
-        XCTAssertEqual(barcode.gtin, "12345678900101")
+        let barcode = GS1Barcode(raw: "0112345678900104\u{1D}110809061002\u{1D}21027-32")
+        XCTAssertEqual(barcode.gtin, "12345678900104")
         XCTAssertEqual(barcode.productionDate, Date.from(year: 2008, month: 09, day: 06))
         XCTAssertEqual(barcode.lotNumber, "02")
         XCTAssertEqual(barcode.serialNumber, "027-32")

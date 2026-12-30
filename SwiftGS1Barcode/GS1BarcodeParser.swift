@@ -91,11 +91,17 @@ public class GS1BarcodeParser: NSObject {
                 let year = Int("20" + aiData.substring(to: 2))
                 let month = Int(aiData.substring(2, length: 2))
                 let day = Int(aiData.substring(4, length: 2))
-                if let month = month, day == 0 {
-                    // GS1: Day 00 stands for the last day of the month, which is the day before the first of the next month
-                    ai.dateValue = Date.from(year: year, month: month + 1, day: 0)
-                }else{
-                    ai.dateValue = Date.from(year: year, month: month, day: day)
+                if let year = year, let month = month, let day = day, (1...12).contains(month) {
+                    // The day before the first of the next month
+                    let lastDayOfMonth = Date.from(year: year, month: month + 1, day: 0)
+                    let date = Date.from(year: year, month: month, day: day)
+                    if day == 0 {
+                        // GS1: Day 00 stands for the last day of the month
+                        ai.dateValue = lastDayOfMonth
+                    }else if day > 0 && date <= lastDayOfMonth {
+                        // Dates that don't exist (e.g. February 30th) stay nil
+                        ai.dateValue = date
+                    }
                 }
             }
         }else if ai.type == GS1ApplicationIdentifierType.Numeric{ // Parsing value to Integer

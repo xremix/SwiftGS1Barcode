@@ -14,7 +14,7 @@ class GS1BarcodeTests: GS1BarcodeParserXCTestCase {
     override func setUp() {
         super.setUp()
         // Should parse 01, 30, 17, 10, is a LOT, no Serial
-        barcode = GS1Barcode(raw: "01101234670420223005\u{1d}172101311010022247")
+        barcode = GS1Barcode(raw: "01101234670420283005\u{1d}172101311010022247")
     }
     
     override func tearDown() {
@@ -23,17 +23,17 @@ class GS1BarcodeTests: GS1BarcodeParserXCTestCase {
     }
     
     func testExample() {
-        let barcode = GS1Barcode(raw: "01001234670210133001\u{1D}2110066600")
+        let barcode = GS1Barcode(raw: "01001234670210193001\u{1D}2110066600")
         XCTAssert(try barcode.validate())
         
         XCTAssertNotNil(barcode.gtin)
-        XCTAssertEqual(barcode.gtin, "00123467021013")
+        XCTAssertEqual(barcode.gtin, "00123467021019")
         XCTAssertNil(barcode.lotNumber)
         XCTAssertNotNil(barcode.countOfItems)
         XCTAssertNotNil(barcode.serialNumber)
         
         XCTAssertEqual(barcode.countOfItems, 1)
-        XCTAssertEqual(barcode.gtin, "00123467021013")
+        XCTAssertEqual(barcode.gtin, "00123467021019")
         XCTAssertEqual(barcode.serialNumber, "10066600")
     }
     
@@ -54,7 +54,7 @@ class GS1BarcodeTests: GS1BarcodeParserXCTestCase {
     func testGTIN() {
         XCTAssertNotNil(barcode.gtin)
         XCTAssertNotEqual(barcode.gtin, "")
-        XCTAssertEqual(barcode.gtin, "10123467042022")
+        XCTAssertEqual(barcode.gtin, "10123467042028")
     }
     
     func testLot(){
@@ -102,7 +102,7 @@ class GS1BarcodeTests: GS1BarcodeParserXCTestCase {
     func testPerformanceOfBarcodeParsing(){
         measure {
             for _ in 0...500{
-                _ = GS1Barcode(raw: "01101234670420223005\u{1d}172101311010022247")
+                _ = GS1Barcode(raw: "01101234670420283005\u{1d}172101311010022247")
             }
         }
     }

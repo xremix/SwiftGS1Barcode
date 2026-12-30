@@ -302,7 +302,7 @@ class GS1BarcodeApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
 
     func testNewCommonApplicationIdentifiers(){
         let cases: [(String, String)] = [
-            ("sellByDate", "16123125"),
+            ("sellByDate", "16251231"),
             ("lengthInMeters", "3111123456"),
             ("widthInMeters", "3121123456"),
             ("heightInMeters", "3131123456"),
@@ -315,7 +315,7 @@ class GS1BarcodeApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
             ("amountPayableWithISO", "3912840123456"),
             ("percentageDiscount", "39410250"),
             ("consignmentNumber", "401AB123"),
-            ("shipmentIdentificationNumber", "40212345678901234"),
+            ("shipmentIdentificationNumber", "40212345678901234560"),
             ("routingCode", "403ROUTE1"),
             ("shipToLocationGLN", "4101234567890128"),
             ("billToGLN", "4111234567890128"),

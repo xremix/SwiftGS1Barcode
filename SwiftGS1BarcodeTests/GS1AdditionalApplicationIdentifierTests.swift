@@ -12,9 +12,9 @@ class GS1AdditionalApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
     let cases: [(String, String, String, String, String, String)] = [
             ("thirdPartyControlledSerialNumber", "235", "235ABC12345", "Third Party Controlled Serial Number", "S", "ABC12345"),
             ("packagingComponentNumber", "243", "243ABC12345", "Packaging Component Number", "S", "ABC12345"),
-            ("globalDocumentTypeIdentifier", "253", "253ABC12345", "GDTI", "S", "ABC12345"),
+            ("globalDocumentTypeIdentifier", "253", "2531234567890128ABC", "GDTI", "S", "1234567890128ABC"),
             ("glnExtensionComponent", "254", "254ABC12345", "GLN Extension Component", "S", "ABC12345"),
-            ("globalCouponNumber", "255", "255ABC12345", "Global Coupon Number", "S", "ABC12345"),
+            ("globalCouponNumber", "255", "255123456789012812345", "Global Coupon Number", "S", "123456789012812345"),
             ("lengthInInches", "321", "3211123456", "Length in Inches", "D", "12345.6"),
             ("lengthInFeet", "322", "3221123456", "Length in Feet", "D", "12345.6"),
             ("lengthInYards", "323", "3231123456", "Length in Yards", "D", "12345.6"),
@@ -90,7 +90,7 @@ class GS1AdditionalApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
             ("activePotency", "7004", "70041234", "Active Potency", "N", "1234"),
             ("catchArea", "7005", "7005ABC12345", "Catch Area", "S", "ABC12345"),
             ("firstFreezeDate", "7006", "7006230815", "First Freeze Date", "T", "20230815"),
-            ("harvestDate", "7007", "7007ABC12345", "Harvest Date", "S", "ABC12345"),
+            ("harvestDate", "7007", "7007230815230816", "Harvest Date", "S", "230815230816"),
             ("speciesForFisheryPurposes", "7008", "7008ABC", "Species for Fishery Purposes", "S", "ABC"),
             ("fishingGearType", "7009", "7009ABC12345", "Fishing Gear Type", "S", "ABC12345"),
             ("productionMethod", "7010", "7010AB", "Production Method", "S", "AB"),
@@ -112,22 +112,22 @@ class GS1AdditionalApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
             ("protocolIdentifier", "7240", "7240ABC12345", "Protocol Identifier", "S", "ABC12345"),
             ("rollProducts", "8001", "800112345678901234", "Roll Products", "S", "12345678901234"),
             ("cellularMobileTelephoneIdentifier", "8002", "8002ABC12345", "Cellular Mobile Telephone Identifier", "S", "ABC12345"),
-            ("globalReturnableAssetIdentifier", "8003", "8003ABC12345", "GRAI", "S", "ABC12345"),
+            ("globalReturnableAssetIdentifier", "8003", "800301234567890128ABC", "GRAI", "S", "01234567890128ABC"),
             ("globalIndividualAssetIdentifier", "8004", "8004ABC12345", "GIAI", "S", "ABC12345"),
             ("pricePerUnitOfMeasure", "8005", "8005123456", "Price per Unit of Measure", "N", "123456"),
-            ("itip", "8006", "8006123456789012345678", "ITIP", "S", "123456789012345678"),
+            ("itip", "8006", "8006123456789012310102", "ITIP", "S", "123456789012310102"),
             ("iban", "8007", "8007ABC12345", "IBAN", "S", "ABC12345"),
-            ("productionDateAndTime", "8008", "8008ABC12345", "Production Date and Time", "S", "ABC12345"),
+            ("productionDateAndTime", "8008", "8008230815123059", "Production Date and Time", "S", "230815123059"),
             ("opticallyReadableSensorIndicator", "8009", "8009ABC12345", "Optically Readable Sensor Indicator", "S", "ABC12345"),
             ("componentPartIdentifier", "8010", "8010ABC12345", "Component / Part Identifier", "S", "ABC12345"),
             ("componentPartIdentifierSerialNumber", "8011", "80111234567890", "Component / Part Identifier Serial Number", "N", "1234567890"),
             ("softwareVersion", "8012", "8012ABC12345", "Software Version", "S", "ABC12345"),
             ("globalModelNumber", "8013", "8013ABC12345", "Global Model Number", "S", "ABC12345"),
-            ("gsrnProvider", "8017", "8017123456789012345678", "GSRN Provider", "S", "123456789012345678"),
-            ("gsrnRecipient", "8018", "8018123456789012345678", "GSRN Recipient", "S", "123456789012345678"),
+            ("gsrnProvider", "8017", "8017123456789012345675", "GSRN Provider", "S", "123456789012345675"),
+            ("gsrnRecipient", "8018", "8018123456789012345675", "GSRN Recipient", "S", "123456789012345675"),
             ("serviceRelationInstanceNumber", "8019", "80191234567890", "Service Relation Instance Number", "N", "1234567890"),
             ("paymentSlipReferenceNumber", "8020", "8020ABC12345", "Payment Slip Reference Number", "S", "ABC12345"),
-            ("itipOfContainedTradeItems", "8026", "8026123456789012345678", "ITIP of Contained Trade Items", "S", "123456789012345678"),
+            ("itipOfContainedTradeItems", "8026", "8026123456789012310102", "ITIP of Contained Trade Items", "S", "123456789012310102"),
             ("digitalSignature", "8030", "8030ABC12345", "Digital Signature", "S", "ABC12345"),
             ("couponCodeNorthAmerica", "8110", "8110ABC12345", "Coupon Code Identification North America", "S", "ABC12345"),
             ("loyaltyPoints", "8111", "81111234", "Loyalty Points", "N", "1234"),
@@ -141,7 +141,7 @@ class GS1AdditionalApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
             ("companyInternalInformation7", "97", "97ABC12345", "Company Internal Information 7", "S", "ABC12345"),
             ("companyInternalInformation8", "98", "98ABC12345", "Company Internal Information 8", "S", "ABC12345"),
             ("companyInternalInformation9", "99", "99ABC12345", "Company Internal Information 9", "S", "ABC12345"),
-            ("madeToOrderGTIN", "03", "0312345678901234", "Made to Order GTIN", "S", "12345678901234"),
+            ("madeToOrderGTIN", "03", "0312345678901231", "Made to Order GTIN", "S", "12345678901231"),
             ("maxTemperatureFahrenheit", "4330", "4330012345-", "Maximum Temperature in Fahrenheit", "S", "012345-"),
             ("maxTemperatureCelsius", "4331", "4331012345-", "Maximum Temperature in Celsius", "S", "012345-"),
             ("minTemperatureFahrenheit", "4332", "4332012345-", "Minimum Temperature in Fahrenheit", "S", "012345-"),
@@ -226,10 +226,10 @@ class GS1AdditionalApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
     }
 
     func testCombinedWithKnownIdentifiers(){
-        let barcode = GS1Barcode(raw: "0110123467041728\u{1D}8003ASSET\u{1D}10LOT1")
+        let barcode = GS1Barcode(raw: "0110123467041724\u{1D}800301234567890128ASSET\u{1D}10LOT1")
         XCTAssertNoThrow(try barcode.validate())
-        XCTAssertEqual(barcode.gtin, "10123467041728")
-        XCTAssertEqual(barcode.globalReturnableAssetIdentifier, "ASSET")
+        XCTAssertEqual(barcode.gtin, "10123467041724")
+        XCTAssertEqual(barcode.globalReturnableAssetIdentifier, "01234567890128ASSET")
         XCTAssertEqual(barcode.lotNumber, "LOT1")
     }
 }

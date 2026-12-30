@@ -15,7 +15,7 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
     
     // Parse Tests
     func testParseLater(){
-        let gs1BarcodeText = "01101234670417283002\u{1D}1721103110S123456"
+        let gs1BarcodeText = "01101234670417243002\u{1D}1721103110S123456"
         let barcode = GS1Barcode()
         barcode.raw = gs1BarcodeText
         do{
@@ -51,7 +51,7 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
     }
     
     func testTryParseLaterWithBarcode(){
-        let barcode = GS1Barcode(raw: "01101234670417283002\u{1D}1721103110S123456")
+        let barcode = GS1Barcode(raw: "01101234670417243002\u{1D}1721103110S123456")
         XCTAssert(barcode.tryParse())
         XCTAssert(try barcode.validate())
     }
@@ -66,7 +66,7 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
     
     // Tests Add Application Identifier
     func testAddApplicationIdentifier(){
-        let gs1BarcodeText = "90HelloWorld\u{1D}01101234670417283002\u{1D}1721103110S123456"
+        let gs1BarcodeText = "90HelloWorld\u{1D}01101234670417243002\u{1D}1721103110S123456"
         let barcode = GS1Barcode()
         barcode.applicationIdentifiers["custom1"] = GS1ApplicationIdentifier("90", length: 30, type: .AlphaNumeric, dynamicLength: true)
         barcode.raw = gs1BarcodeText
@@ -83,7 +83,7 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
     }
     
     func testCustomApplicationIdentifier(){
-        let barcode = GS1Barcode(raw: "90HelloWorld\u{1D}91WorldHello\u{1D}01101234670417283002\u{1D}1721103110S123456", customApplicationIdentifiers: [
+        let barcode = GS1Barcode(raw: "90HelloWorld\u{1D}91WorldHello\u{1D}01101234670417243002\u{1D}1721103110S123456", customApplicationIdentifiers: [
             "custom1": GS1ApplicationIdentifier("90", length: 30, type: .AlphaNumeric, dynamicLength: true),
             "custom2": GS1ApplicationIdentifier("91", length: 30, type: .AlphaNumeric, dynamicLength: true)
             ])
@@ -111,22 +111,22 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
     }
     
     func testValidationWithDigitsWords(){
-        let barcode = GS1Barcode(raw: "011aB234670417283002")
+        let barcode = GS1Barcode(raw: "01101234670417241011aBS123")
         XCTAssert(try barcode.validate())
     }
     
     func testValidationWithSeperators(){
-        let barcode = GS1Barcode(raw: "01101234670417283002\u{1D}1721103110S123456")
+        let barcode = GS1Barcode(raw: "01101234670417243002\u{1D}1721103110S123456")
         XCTAssert(try barcode.validate())
     }
     
     func testValidationWithDash(){
-        let barcode = GS1Barcode(raw: "0112345678900101\u{1D}110809061002\u{1D}21027-32")
+        let barcode = GS1Barcode(raw: "0112345678900104\u{1D}110809061002\u{1D}21027-32")
         XCTAssert(try barcode.validate())
     }
     
     func testValidationFailCharAtBegin(){
-        let barcode = GS1Barcode(raw: "a0112345678900101\u{1D}110809061002\u{1D}21027-32")
+        let barcode = GS1Barcode(raw: "a0112345678900104\u{1D}110809061002\u{1D}21027-32")
         XCTAssertThrowsError(try barcode.validate()){ error in
             XCTAssertEqual(error as! GS1BarcodeErrors.ValidationError, GS1BarcodeErrors.ValidationError.unallowedCharacter)
         }
@@ -206,5 +206,47 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
             XCTAssertThrowsError(try GS1Barcode(raw: "10A\(character)B").validate(), "\(character) should not be allowed")
         }
         XCTAssertNoThrow(try GS1Barcode(raw: "8200https://example.com/a?b=1").validate())
+    }
+    
+    // MARK: Content validation
+    private func assertInvalid(_ raw: String, _ expected: GS1BarcodeErrors.ValidationError, line: UInt = #line){
+        XCTAssertThrowsError(try GS1Barcode(raw: raw).validate(), raw, line: line){ error in
+            XCTAssertEqual(error as? GS1BarcodeErrors.ValidationError, expected, line: line)
+        }
+    }
+    
+    func testValidationCheckDigit(){
+        XCTAssertNoThrow(try GS1Barcode(raw: "0112345678901231").validate())
+        assertInvalid("0112345678901234", .invalidCheckDigit(identifier: "01"))
+        assertInvalid("00123456789012345678", .invalidCheckDigit(identifier: "00"))
+        assertInvalid("4101234567890123", .invalidCheckDigit(identifier: "410"))
+        assertInvalid("2531234567890123ABC", .invalidCheckDigit(identifier: "253"))
+    }
+    
+    func testValidationLength(){
+        assertInvalid("011234", .invalidLength(identifier: "01"))
+        assertInvalid("1725", .invalidLength(identifier: "17"))
+        assertInvalid("2531234", .invalidLength(identifier: "253"))
+        assertInvalid("10", .invalidLength(identifier: "10"))
+    }
+    
+    func testValidationOnlyDigits(){
+        assertInvalid("01ABCDEFGHIJKLMN", .invalidValue(identifier: "01"))
+        assertInvalid("30AB", .invalidValue(identifier: "30"))
+        assertInvalid("310212A456", .invalidValue(identifier: "310"))
+    }
+    
+    func testValidationDate(){
+        for raw in ["17251345", "17250001", "17250230", "17250431"]{
+            assertInvalid(raw, .invalidValue(identifier: "17"))
+            XCTAssertNil(GS1Barcode(raw: raw).expirationDate)
+        }
+        XCTAssertNoThrow(try GS1Barcode(raw: "17240229").validate())
+    }
+    
+    /** Custom application identifiers define their own rules, even if they replace a built-in one */
+    func testValidationIgnoresCustomApplicationIdentifiers(){
+        let barcode = GS1Barcode(raw: "01ABC", customApplicationIdentifiers: ["custom": GS1ApplicationIdentifier("01", length: 14, type: .AlphaNumeric)])
+        XCTAssertNoThrow(try barcode.validate())
     }
 }

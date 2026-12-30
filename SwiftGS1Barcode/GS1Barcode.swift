@@ -574,6 +574,10 @@ public class GS1Barcode: NSObject, Barcode {
         if !lastParseSuccessfull{
             throw GS1BarcodeErrors.ValidationError.parseUnsucessfull
         }
+        // Custom application identifiers define their own rules. Sorted, to always throw the same error for the same barcode
+        for ai in filledApplicationIdentifiers.filter({ builtInKeys.contains($0.key) }).values.sorted(by: { $0.identifier < $1.identifier }) {
+            try GS1BarcodeValidator.validate(ai)
+        }
         return true
     }
     
