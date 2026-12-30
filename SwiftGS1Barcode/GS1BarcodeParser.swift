@@ -88,11 +88,15 @@ public class GS1BarcodeParser: NSObject {
         if ai.type == GS1ApplicationIdentifierType.Date{ // Check if type is a date type and if there are 6 more chars available
             // Parsing the next 6 chars to a Date
             if aiData.count >= 6{
-                ai.dateValue = Date.from(
-                    year: Int("20" + aiData.substring(to: 2)),
-                    month: Int(aiData.substring(2, length: 2)),
-                    day: Int(aiData.substring(4, length: 2))
-                )
+                let year = Int("20" + aiData.substring(to: 2))
+                let month = Int(aiData.substring(2, length: 2))
+                let day = Int(aiData.substring(4, length: 2))
+                if let month = month, day == 0 {
+                    // GS1: Day 00 stands for the last day of the month, which is the day before the first of the next month
+                    ai.dateValue = Date.from(year: year, month: month + 1, day: 0)
+                }else{
+                    ai.dateValue = Date.from(year: year, month: month, day: day)
+                }
             }
         }else if ai.type == GS1ApplicationIdentifierType.Numeric{ // Parsing value to Integer
             ai.intValue = Int(aiData)

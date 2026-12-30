@@ -27,4 +27,17 @@ class DateTests: XCTestCase {
         XCTAssert(NSCalendar.current.component(.month, from: date as Date) == 12)
         XCTAssert(NSCalendar.current.component(.day, from: date as Date) == 24)
     }
+    
+    /** GS1 uses the day 00 for the last day of the month */
+    func testDayZeroIsLastDayOfMonth() {
+        let expected = [
+            "17251100": (2025, 11, 30),
+            "17251200": (2025, 12, 31),
+            "17250200": (2025, 2, 28),
+            "17240200": (2024, 2, 29)
+        ]
+        for (raw, date) in expected {
+            XCTAssertEqual(GS1Barcode(raw: raw).expirationDate, Date.from(year: date.0, month: date.1, day: date.2), raw)
+        }
+    }
 }
