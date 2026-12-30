@@ -13,6 +13,7 @@ class GS1BarcodeErrors: NSObject {
     public enum ParseError: Error {
         case dataDoesNotStartWithAIIdentifier(data: String)
         case emptyData
+        case notEnoughData
         // GS1 Barcode
         case didNotFoundApplicationIdentifier
     }

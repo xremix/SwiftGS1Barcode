@@ -54,9 +54,16 @@ public class GS1BarcodeParser: NSObject {
         aiData = aiData.substring(from: ai.identifier.count)
         
         if ai.type == .NumericDouble{
-            ai.decimalPlaces = Int(aiData.substring(to: 1))
+            // The digit after the identifier defines the number of decimal places. It is missing if the barcode was cut off
+            guard let indicator = aiData.first, let decimalPlaces = Int(String(indicator)) else{
+                throw GS1BarcodeErrors.ParseError.notEnoughData
+            }
+            ai.decimalPlaces = decimalPlaces
             aiData = aiData.substring(from: 1)
-            if (ai.identifier == "391" || ai.identifier == "393") && aiData.count >= 3 {
+            if ai.identifier == "391" || ai.identifier == "393" {
+                if aiData.count < 3{
+                    throw GS1BarcodeErrors.ParseError.notEnoughData
+                }
                 ai.isoCurrencyCode = aiData.substring(to: 3)
                 aiData = aiData.substring(from: 3)
             }

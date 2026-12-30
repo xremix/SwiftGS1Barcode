@@ -167,4 +167,24 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
             XCTAssertEqual(error as! GS1BarcodeErrors.ValidationError, GS1BarcodeErrors.ValidationError.parseUnsucessfull)
         }
     }
+    
+    // MARK: Incomplete barcodes
+    func testIncompleteBarcodesDoNotCrash(){
+        for raw in ["310", "390", "391", "3912", "3912EU", "393", "3932E", "310A123456", "0112345678901231310"]{
+            let barcode = GS1Barcode(raw: raw)
+            XCTAssertThrowsError(try barcode.validate(), "\(raw) should not be valid"){ error in
+                XCTAssertEqual(error as? GS1BarcodeErrors.ValidationError, .parseUnsucessfull)
+            }
+        }
+    }
+    
+    /** Cuts a barcode with every kind of identifier at every position. A scanner could return any of them */
+    func testTruncatedBarcodesDoNotCrash(){
+        for ai in GS1Barcode().applicationIdentifiers.values{
+            let raw = ai.identifier + "2EUR123\u{1D}10LOT"
+            for length in 0...raw.count{
+                _ = GS1Barcode(raw: String(raw.prefix(length)))
+            }
+        }
+    }
 }
