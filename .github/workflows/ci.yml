@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run unit tests
+        run: swift test
+      - name: Build Xcode project for iOS
+        run: >
+          xcodebuild build
+          -project SwiftGS1Barcode.xcodeproj
+          -scheme SwiftGS1Barcode
+          -destination 'generic/platform=iOS Simulator'
