@@ -88,7 +88,7 @@ public class GS1BarcodeParser: NSObject {
         if ai.type == GS1ApplicationIdentifierType.Date{ // Check if type is a date type and if there are 6 more chars available
             // Parsing the next 6 chars to a Date
             if aiData.count >= 6{
-                let year = Int("20" + aiData.substring(to: 2))
+                let year = Int(aiData.substring(to: 2)).map{ Date.fullYear(fromTwoDigits: $0) }
                 let month = Int(aiData.substring(2, length: 2))
                 let day = Int(aiData.substring(4, length: 2))
                 if let year = year, let month = month, let day = day, (1...12).contains(month) {

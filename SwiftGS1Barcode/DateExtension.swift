@@ -23,4 +23,20 @@ extension Date{
         // Return Date
         return someDateTime! as Date
     }
+    
+    /**
+     GS1 dates only contain two digits for the year. The century is chosen so that the year
+     is at most 49 years in the past or 50 years in the future (GS1 General Specifications, 7.12)
+     */
+    static func fullYear(fromTwoDigits year: Int, currentYear: Int = Calendar(identifier: .gregorian).component(.year, from: Date()))->Int{
+        let fullYear = currentYear - currentYear % 100 + year
+        let difference = year - currentYear % 100
+        if difference >= 51 {
+            return fullYear - 100
+        }
+        if difference <= -50 {
+            return fullYear + 100
+        }
+        return fullYear
+    }
 }

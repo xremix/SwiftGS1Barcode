@@ -47,4 +47,15 @@ class DateTests: XCTestCase {
         XCTAssertEqual(components.month, 11)
         XCTAssertEqual(components.day, 30)
     }
+    
+    func testCentury() {
+        XCTAssertEqual(Date.fullYear(fromTwoDigits: 99, currentYear: 2026), 1999)
+        XCTAssertEqual(Date.fullYear(fromTwoDigits: 77, currentYear: 2026), 1977)
+        XCTAssertEqual(Date.fullYear(fromTwoDigits: 76, currentYear: 2026), 2076)
+        XCTAssertEqual(Date.fullYear(fromTwoDigits: 26, currentYear: 2026), 2026)
+        XCTAssertEqual(Date.fullYear(fromTwoDigits: 0, currentYear: 2026), 2000)
+        XCTAssertEqual(Date.fullYear(fromTwoDigits: 10, currentYear: 2060), 2110)
+        XCTAssertEqual(Date.fullYear(fromTwoDigits: 11, currentYear: 2060), 2011)
+        XCTAssertEqual(GS1Barcode(raw: "11991231").productionDate, Date.from(year: 1999, month: 12, day: 31))
+    }
 }
