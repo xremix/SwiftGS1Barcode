@@ -30,7 +30,7 @@ public class GS1Barcode: NSObject, Barcode {
         "expirationDate": GS1ApplicationIdentifier(dateIdentifier: "17"),
         "productVariant": GS1ApplicationIdentifier("20", length: 2, type: .AlphaNumeric),
         "serialNumber": GS1ApplicationIdentifier("21", length: 20, type: .AlphaNumeric, dynamicLength: true),
-        "secondaryDataFields": GS1ApplicationIdentifier("22", length:20, type: .AlphaNumeric, dynamicLength:true),
+        "consumerProductVariant": GS1ApplicationIdentifier("22", length:20, type: .AlphaNumeric, dynamicLength:true),
         "countOfItems": GS1ApplicationIdentifier("30", length: 8, type: .Numeric, dynamicLength: true),
         "numberOfUnitsContained": GS1ApplicationIdentifier("37", length:8, type: .AlphaNumeric, dynamicLength:true),
         // 310n
@@ -123,7 +123,9 @@ public class GS1Barcode: NSObject, Barcode {
     public var expirationDate: Date?{ get {return applicationIdentifiers["expirationDate"]!.dateValue} }
     public var productVariant: String? {get{return applicationIdentifiers["productVariant"]!.stringValue}}
     public var serialNumber: String?{ get {return applicationIdentifiers["serialNumber"]!.stringValue} }
-    public var secondaryDataFields: String? {get{return applicationIdentifiers["secondaryDataFields"]!.stringValue}}
+    public var consumerProductVariant: String? {get{return applicationIdentifiers["consumerProductVariant"]!.stringValue}}
+    @available(*, deprecated, renamed: "consumerProductVariant")
+    public var secondaryDataFields: String? {get{return consumerProductVariant}}
     public var countOfItems: Int?{ get {return applicationIdentifiers["countOfItems"]!.intValue} }
     public var numberOfUnitsContained: String? {get{return applicationIdentifiers["numberOfUnitsContained"]!.stringValue}}
     public var productWeightInKg: Double? {get{return applicationIdentifiers["productWeightInKg"]!.doubleValue}}

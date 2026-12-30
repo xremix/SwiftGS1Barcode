@@ -79,7 +79,7 @@ The following properties are currently supported:
 | 17 | expirationDate | No |
 | 20 | productVariant | No |
 | 21 | serialNumber | No |
-| 22 | secondaryDataFields | No |
+| 22 | consumerProductVariant | No |
 | 30 | countOfItems | No |
 | 37 | numberOfUnitsContained | No |
 | 310n | productWeightInKg | No |

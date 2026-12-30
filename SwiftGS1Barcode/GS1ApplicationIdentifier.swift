@@ -108,7 +108,7 @@ public class GS1ApplicationIdentifier: NSObject{
         else if identifier == "17" { return "Expiration Date" }
         else if identifier == "20" { return "Product Variant" }
         else if identifier == "21" { return "Serial Number" }
-        else if identifier == "22" { return "Secondary Data Fields" }
+        else if identifier == "22" { return "Consumer Product Variant" }
         else if identifier == "30" { return "Count of Items" }
         else if identifier == "37" { return "Number of Units Contained" }
         else if identifier == "310" { return "Product Weight in KG" }
