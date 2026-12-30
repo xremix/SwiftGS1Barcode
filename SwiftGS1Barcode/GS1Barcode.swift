@@ -557,6 +557,15 @@ public class GS1Barcode: NSObject, Barcode {
         try? parse()
     }
     
+    /** Symbology identifiers a scanner can send in front of a GS1 barcode: GS1-128, DataBar, DataMatrix, QR Code and DotCode */
+    private static let symbologyIdentifiers = ["]C1", "]e0", "]d2", "]Q3", "]J1"]
+    
+    /** The raw data without the symbology identifier */
+    private var rawWithoutSymbologyIdentifier: String? {
+        guard let raw = raw, GS1Barcode.symbologyIdentifiers.contains(where: { raw.hasPrefix($0) }) else { return self.raw }
+        return raw.substring(from: 3)
+    }
+    
     /** Validating if the barcode got parsed correctly **/
     public func validate() throws -> Bool {
         if raw == nil{
@@ -568,7 +577,7 @@ public class GS1Barcode: NSObject, Barcode {
         }
         // GS1 character set 82: letters, digits and !"%&'()*+,-./:;<=>?_ (# is part of character set 39, used by AI 8010)
         // Umlauts, \ and @ are not part of GS1, but have always been accepted by this library
-        if raw!.replacingOccurrences(of: "\u{1d}", with: "").range(of: ##"^\d+[a-zA-Z0-9!"%&'()*+,\-./:;<=>?_#äöüÄÖÜ\\@]*$"##, options: .regularExpression) == nil {
+        if rawWithoutSymbologyIdentifier!.replacingOccurrences(of: "\u{1d}", with: "").range(of: ##"^\d+[a-zA-Z0-9!"%&'()*+,\-./:;<=>?_#äöüÄÖÜ\\@]*$"##, options: .regularExpression) == nil {
             throw GS1BarcodeErrors.ValidationError.unallowedCharacter
         }
         if !lastParseSuccessfull{
@@ -612,7 +621,7 @@ public class GS1Barcode: NSObject, Barcode {
         self.lastParseSuccessfull = false
         // Values of a previous barcode must not be mixed with the new ones
         applicationIdentifiers.values.forEach{ $0.resetValues() }
-        var data = raw
+        var data = rawWithoutSymbologyIdentifier
         let parsableIdentifiers = activeApplicationIdentifiers
         
         if data != nil{

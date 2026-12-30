@@ -249,4 +249,19 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
         let barcode = GS1Barcode(raw: "01ABC", customApplicationIdentifiers: ["custom": GS1ApplicationIdentifier("01", length: 14, type: .AlphaNumeric)])
         XCTAssertNoThrow(try barcode.validate())
     }
+    
+    func testSymbologyIdentifier(){
+        for prefix in ["]C1", "]e0", "]d2", "]Q3", "]J1", "]d2\u{1D}"]{
+            let raw = prefix + "011234567890123110LOT\u{1D}21SERIAL"
+            let barcode = GS1Barcode(raw: raw)
+            XCTAssertNoThrow(try barcode.validate(), prefix)
+            XCTAssertEqual(barcode.gtin, "12345678901231")
+            XCTAssertEqual(barcode.lotNumber, "LOT")
+            XCTAssertEqual(barcode.serialNumber, "SERIAL")
+            XCTAssertEqual(barcode.raw, raw)
+        }
+        // Not a GS1 barcode (plain DataMatrix)
+        assertInvalid("]d1011234567890123110LOT", .unallowedCharacter)
+        assertInvalid("]d2", .unallowedCharacter)
+    }
 }
