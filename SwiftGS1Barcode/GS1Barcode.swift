@@ -30,7 +30,7 @@ public class GS1Barcode: NSObject, Barcode {
         "expirationDate": GS1ApplicationIdentifier(dateIdentifier: "17"),
         "productVariant": GS1ApplicationIdentifier("20", length: 2, type: .AlphaNumeric),
         "serialNumber": GS1ApplicationIdentifier("21", length: 20, type: .AlphaNumeric, dynamicLength: true),
-        "secondaryDataFields": GS1ApplicationIdentifier("22", length:29, type: .AlphaNumeric, dynamicLength:true),
+        "secondaryDataFields": GS1ApplicationIdentifier("22", length:20, type: .AlphaNumeric, dynamicLength:true),
         "countOfItems": GS1ApplicationIdentifier("30", length: 8, type: .Numeric, dynamicLength: true),
         "numberOfUnitsContained": GS1ApplicationIdentifier("37", length:8, type: .AlphaNumeric, dynamicLength:true),
         // 310n

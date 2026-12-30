@@ -179,16 +179,16 @@ class GS1BarcodeApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
     
     
     func testsecondaryDataFieldsAI(){
-        // secondaryDataFields (22), Length: 29, Dynamic Length
+        // secondaryDataFields (22), Length: 20 (GS1 X..20), Dynamic Length
         let barcode = GS1Barcode(raw: "22123456789012345678901234567890")
         XCTAssertNotNil(barcode.secondaryDataFields)
-        XCTAssertEqual(barcode.secondaryDataFields, "12345678901234567890123456789")
+        XCTAssertEqual(barcode.secondaryDataFields, "12345678901234567890")
     }
     func testsecondaryDataFieldsAIExtended(){
-        // secondaryDataFields (22), Length: 29, Dynamic Length
+        // secondaryDataFields (22), Length: 20 (GS1 X..20), Dynamic Length
         let barcode = GS1Barcode(raw: "3088888888822123456789012345678901234567890")
         XCTAssertNotNil(barcode.secondaryDataFields)
-        XCTAssertEqual(barcode.secondaryDataFields, "12345678901234567890123456789")
+        XCTAssertEqual(barcode.secondaryDataFields, "12345678901234567890")
     }
     
     
