@@ -197,4 +197,14 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
         XCTAssertEqual(barcode.serialNumber, "SERIAL")
         XCTAssertEqual(barcode.filledApplicationIdentifiers.count, 1)
     }
+    
+    func testValidationAllowsGS1CharacterSet(){
+        for character in "!\"%&'()*+,-./:;<=>?_#" {
+            XCTAssertNoThrow(try GS1Barcode(raw: "10A\(character)B").validate(), "\(character) should be allowed")
+        }
+        for character in "$[]^`{|}~ €" {
+            XCTAssertThrowsError(try GS1Barcode(raw: "10A\(character)B").validate(), "\(character) should not be allowed")
+        }
+        XCTAssertNoThrow(try GS1Barcode(raw: "8200https://example.com/a?b=1").validate())
+    }
 }
