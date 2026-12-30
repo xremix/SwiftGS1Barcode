@@ -161,7 +161,8 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
     }
     
     func testValidationWithParseUnsuccessful(){
-        let barcode = GS1Barcode(raw: "12345678903495876548390958748930598")
+        // 11 is a valid date, 88 is not a GS1 application identifier
+        let barcode = GS1Barcode(raw: "11230815883495876548390958748930598")
         XCTAssertThrowsError(try barcode.validate()){ error in
             XCTAssertEqual(error as! GS1BarcodeErrors.ValidationError, GS1BarcodeErrors.ValidationError.parseUnsucessfull)
         }
