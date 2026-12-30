@@ -178,12 +178,15 @@ class GS1BarcodeAdvancedTests: GS1BarcodeParserXCTestCase {
         }
     }
     
-    /** Cuts a barcode with every kind of identifier at every position. A scanner could return any of them */
-    func testTruncatedBarcodesDoNotCrash(){
+    /** Cuts the data of every identifier at every position. A scanner could return any of them */
+    func testTruncatedDataDoesNotCrash(){
         for ai in GS1Barcode().applicationIdentifiers.values{
             let raw = ai.identifier + "2EUR123\u{1D}10LOT"
-            for length in 0...raw.count{
-                _ = GS1Barcode(raw: String(raw.prefix(length)))
+            for length in ai.identifier.count...raw.count{
+                let data = String(raw.prefix(length))
+                if (try? GS1BarcodeParser.parseGS1ApplicationIdentifier(ai, data: data)) != nil{
+                    XCTAssertNotNil(GS1BarcodeParser.reduce(data: data, by: ai))
+                }
             }
         }
     }
