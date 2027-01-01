@@ -82,7 +82,7 @@ class GS1AdditionalApplicationIdentifierTests: GS1BarcodeParserXCTestCase {
             ("dangerousGoodsFlag", "4321", "43211", "Dangerous Goods Flag", "N", "1"),
             ("authorityToLeaveFlag", "4322", "43221", "Authority To Leave Flag", "N", "1"),
             ("signatureRequiredFlag", "4323", "43231", "Signature Required Flag", "N", "1"),
-            ("notBeforeDeliveryDateTime", "4324", "43241234567890", "Not Before Delivery Date and Time", "S", "1234567890"),
+            ("notBeforeDeliveryDateTime", "4324", "43242701011230", "Not Before Delivery Date and Time", "S", "2701011230"),
             ("notAfterDeliveryDateTime", "4325", "43251234567890", "Not After Delivery Date and Time", "S", "1234567890"),
             ("releaseDate", "4326", "4326230815", "Release Date", "T", "20230815"),
             ("nsnNatoStockNumber", "7001", "70011234567890123", "NATO Stock Number", "S", "1234567890123"),

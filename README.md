@@ -50,6 +50,40 @@ let barcode = GS1Barcode(raw: "011234567890123417251345")
 barcode.validationErrors // [.invalidCheckDigit(identifier: "01"), .invalidValue(identifier: "17")]
 ```
 
+### Elements and issues
+
+`elements` contains all values in the order of the barcode, including duplicates. Data with an unknown identifier is skipped until the next separator.
+
+`issues` contains everything which is wrong (errors) or suspicious (warnings), also in the order of the barcode. It contains no texts, so your app can translate them.
+
+```Swift
+let barcode = GS1Barcode(raw: "010123456789012317261345")
+for issue in barcode.issues {
+    switch issue.kind {
+    case .checkDigit(let expected, _):
+        print("(\(issue.identifier!)) check digit should be \(expected)")
+    case .invalidDate:
+        print("(\(issue.identifier!)) \(issue.value!) is not a date")
+    default:
+        print(issue.kind)
+    }
+}
+```
+
+| Severity | Kind | Meaning |
+|----|----|----|
+| error | `notGS1` | No GS1 barcode at all |
+| error | `plainProductNumber` | 8, 12, 13 or 14 digits with a valid check digit (EAN / UPC) |
+| error | `unknownIdentifier` | No application identifier matches |
+| error | `length`, `checkDigit`, `invalidDate`, `invalidCharacter` | The value is wrong |
+| warning | `missingSeparator` | A date seems to be part of a lot or serial number |
+| warning | `repeated` | Same identifier with different values |
+| warning | `dateOrder` | Expiration or best before date is before the production date |
+
+Warnings don't make `validate()` fail. `issues` is stricter than `validate()` about characters: `validate()` still accepts umlauts, `\` and `@`.
+
+Since 1.2.0 a plain product number like `4006381333931` is no valid GS1 barcode anymore.
+
 #### Advanced Usage
 
 To separate the parsing from initializing I'd recommend a code like

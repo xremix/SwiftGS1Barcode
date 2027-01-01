@@ -11,7 +11,7 @@ import Foundation
 /** Checks the parsed content of the built-in application identifiers against the GS1 definitions */
 struct GS1BarcodeValidator {
     /** Position of the check digit. The digits in front of it are used for the calculation */
-    private static let checkDigitPositions: [String: Int] = [
+    static let checkDigitPositions: [String: Int] = [
         "00": 18, "01": 14, "02": 14, "03": 14,
         "253": 13, "255": 13, "402": 17,
         "410": 13, "411": 13, "412": 13, "413": 13, "414": 13, "415": 13, "416": 13, "417": 13,
@@ -38,7 +38,7 @@ struct GS1BarcodeValidator {
             errors.append(.invalidLength(identifier: ai.identifier))
         }
         
-        let isNumeric = ai.type == .Numeric || ai.type == .NumericDouble || ai.type == .Date || numericIdentifiers.contains(ai.identifier)
+        let isNumeric = self.isNumeric(ai)
         let hasValidCharacters = !isNumeric || containsOnlyDigits(value)
         if !hasValidCharacters || (hasValidLength && ai.type == .Date && ai.dateValue == nil) {
             errors.append(.invalidValue(identifier: ai.identifier))
@@ -54,15 +54,24 @@ struct GS1BarcodeValidator {
         return errors
     }
     
+    static func isNumeric(_ ai: GS1ApplicationIdentifier) -> Bool {
+        return ai.type == .Numeric || ai.type == .NumericDouble || ai.type == .Date || numericIdentifiers.contains(ai.identifier)
+    }
+    
     /** GS1 check digit (modulo 10): Digits are weighted alternating with 3 and 1, starting with 3 next to the check digit */
     static func hasValidCheckDigit(_ value: String) -> Bool {
         guard value.count > 1, containsOnlyDigits(value) else { return false }
-        let digits = value.compactMap{ Int(String($0)) }
-        let sum = digits.dropLast().reversed().enumerated().reduce(0){ $0 + $1.element * ($1.offset % 2 == 0 ? 3 : 1) }
-        return (10 - sum % 10) % 10 == digits.last
+        return checkDigit(for: value.dropLast()) == value.last?.wholeNumberValue
     }
     
-    private static func containsOnlyDigits(_ value: String) -> Bool {
+    /** The check digit which belongs behind the passed digits, nil if they aren't digits */
+    static func checkDigit<S: StringProtocol>(for value: S) -> Int? {
+        guard !value.isEmpty, containsOnlyDigits(value) else { return nil }
+        let sum = value.utf8.reversed().enumerated().reduce(0){ $0 + Int($1.element - 48) * ($1.offset % 2 == 0 ? 3 : 1) }
+        return (10 - sum % 10) % 10
+    }
+    
+    static func containsOnlyDigits<S: StringProtocol>(_ value: S) -> Bool {
         return value.utf8.allSatisfy{ $0 >= 48 && $0 <= 57 }
     }
 }

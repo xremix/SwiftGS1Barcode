@@ -12,6 +12,9 @@
 		64754CFE1F010A1000B22B62 /* GS1Barcode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64754CFD1F010A1000B22B62 /* GS1Barcode.swift */; };
 		64754D001F010E8400B22B62 /* GS1BarcodeParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64754CFF1F010E8400B22B62 /* GS1BarcodeParser.swift */; };
 		AA11BB22CC33DD44EE55FF12 /* GS1BarcodeValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE55FF11 /* GS1BarcodeValidator.swift */; };
+		AA11BB22CC33DD44EE030001 /* GS1Analyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE030002 /* GS1Analyzer.swift */; };
+		AA11BB22CC33DD44EE020001 /* GS1Issue.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE020002 /* GS1Issue.swift */; };
+		AA11BB22CC33DD44EE010001 /* GS1Element.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE010002 /* GS1Element.swift */; };
 		64754D021F010E9100B22B62 /* Barcode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64754D011F010E9100B22B62 /* Barcode.swift */; };
 		64754D041F010EA000B22B62 /* SimpleBarcode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64754D031F010EA000B22B62 /* SimpleBarcode.swift */; };
 		64754D061F010EBB00B22B62 /* StringExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64754D051F010EBB00B22B62 /* StringExtension.swift */; };
@@ -27,6 +30,7 @@
 		64DD17361F014E1400F10103 /* GS1ApplicationIdentifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64DD17351F014E1400F10103 /* GS1ApplicationIdentifier.swift */; };
 		64DD17381F014F8700F10103 /* GS1ApplicationIdentifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64DD17371F014F8700F10103 /* GS1ApplicationIdentifierTests.swift */; };
 		64E3ACA01F14E55D002288EE /* GS1BarcodeFullTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E3AC9F1F14E55D002288EE /* GS1BarcodeFullTests.swift */; };
+		AA11BB22CC33DD44EE090001 /* GS1BarcodeIssueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE090002 /* GS1BarcodeIssueTests.swift */; };
 		64EFE1F320A96F2200DE3E7F /* GS1ApplicationIdentifierTypeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EFE1F220A96F2200DE3E7F /* GS1ApplicationIdentifierTypeTests.swift */; };
 		E21A5933259A75B100F4E902 /* GS1ApplicationIdentifierReadableIdentifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21A5932259A75B100F4E902 /* GS1ApplicationIdentifierReadableIdentifierTests.swift */; };
 		E28E99891F01ABC50093C02B /* GS1BarcodeApplicationIdentifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E28E99881F01ABC50093C02B /* GS1BarcodeApplicationIdentifierTests.swift */; };
@@ -49,6 +53,9 @@
 		64754CFD1F010A1000B22B62 /* GS1Barcode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1Barcode.swift; sourceTree = "<group>"; };
 		64754CFF1F010E8400B22B62 /* GS1BarcodeParser.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1BarcodeParser.swift; sourceTree = "<group>"; };
 		AA11BB22CC33DD44EE55FF11 /* GS1BarcodeValidator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1BarcodeValidator.swift; sourceTree = "<group>"; };
+		AA11BB22CC33DD44EE030002 /* GS1Analyzer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1Analyzer.swift; sourceTree = "<group>"; };
+		AA11BB22CC33DD44EE020002 /* GS1Issue.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1Issue.swift; sourceTree = "<group>"; };
+		AA11BB22CC33DD44EE010002 /* GS1Element.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1Element.swift; sourceTree = "<group>"; };
 		64754D011F010E9100B22B62 /* Barcode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Barcode.swift; sourceTree = "<group>"; };
 		64754D031F010EA000B22B62 /* SimpleBarcode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SimpleBarcode.swift; sourceTree = "<group>"; };
 		64754D051F010EBB00B22B62 /* StringExtension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StringExtension.swift; sourceTree = "<group>"; };
@@ -69,6 +76,7 @@
 		64DD17351F014E1400F10103 /* GS1ApplicationIdentifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1ApplicationIdentifier.swift; sourceTree = "<group>"; };
 		64DD17371F014F8700F10103 /* GS1ApplicationIdentifierTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1ApplicationIdentifierTests.swift; sourceTree = "<group>"; };
 		64E3AC9F1F14E55D002288EE /* GS1BarcodeFullTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1BarcodeFullTests.swift; sourceTree = "<group>"; };
+		AA11BB22CC33DD44EE090002 /* GS1BarcodeIssueTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1BarcodeIssueTests.swift; sourceTree = "<group>"; };
 		64EFE1F220A96F2200DE3E7F /* GS1ApplicationIdentifierTypeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GS1ApplicationIdentifierTypeTests.swift; sourceTree = "<group>"; };
 		E21A5932259A75B100F4E902 /* GS1ApplicationIdentifierReadableIdentifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GS1ApplicationIdentifierReadableIdentifierTests.swift; sourceTree = "<group>"; };
 		E28E99881F01ABC50093C02B /* GS1BarcodeApplicationIdentifierTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GS1BarcodeApplicationIdentifierTests.swift; sourceTree = "<group>"; };
@@ -130,6 +138,9 @@
 				64754D011F010E9100B22B62 /* Barcode.swift */,
 				64754CFF1F010E8400B22B62 /* GS1BarcodeParser.swift */,
 				AA11BB22CC33DD44EE55FF11 /* GS1BarcodeValidator.swift */,
+				AA11BB22CC33DD44EE030002 /* GS1Analyzer.swift */,
+				AA11BB22CC33DD44EE020002 /* GS1Issue.swift */,
+				AA11BB22CC33DD44EE010002 /* GS1Element.swift */,
 				64754D071F010ECA00B22B62 /* DateExtension.swift */,
 				64DD17351F014E1400F10103 /* GS1ApplicationIdentifier.swift */,
 				64754CFD1F010A1000B22B62 /* GS1Barcode.swift */,
@@ -153,6 +164,7 @@
 				E28E99881F01ABC50093C02B /* GS1BarcodeApplicationIdentifierTests.swift */,
 				AA11BB22CC33DD44EE55FF01 /* GS1AdditionalApplicationIdentifierTests.swift */,
 				64E3AC9F1F14E55D002288EE /* GS1BarcodeFullTests.swift */,
+				AA11BB22CC33DD44EE090002 /* GS1BarcodeIssueTests.swift */,
 				64754D111F01106D00B22B62 /* GS1BarcodeTests.swift */,
 				64754D0F1F01106500B22B62 /* SimpleBarcodeTests.swift */,
 				64754D131F01107500B22B62 /* StringTests.swift */,
@@ -282,6 +294,9 @@
 				64754D061F010EBB00B22B62 /* StringExtension.swift in Sources */,
 				64754D001F010E8400B22B62 /* GS1BarcodeParser.swift in Sources */,
 				AA11BB22CC33DD44EE55FF12 /* GS1BarcodeValidator.swift in Sources */,
+				AA11BB22CC33DD44EE030001 /* GS1Analyzer.swift in Sources */,
+				AA11BB22CC33DD44EE020001 /* GS1Issue.swift in Sources */,
+				AA11BB22CC33DD44EE010001 /* GS1Element.swift in Sources */,
 				64754D021F010E9100B22B62 /* Barcode.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -296,6 +311,7 @@
 				64754D141F01107500B22B62 /* StringTests.swift in Sources */,
 				64754D0C1F01103C00B22B62 /* BarcodeParserTests.swift in Sources */,
 				64E3ACA01F14E55D002288EE /* GS1BarcodeFullTests.swift in Sources */,
+				AA11BB22CC33DD44EE090001 /* GS1BarcodeIssueTests.swift in Sources */,
 				E28E99891F01ABC50093C02B /* GS1BarcodeApplicationIdentifierTests.swift in Sources */,
 				AA11BB22CC33DD44EE55FF02 /* GS1AdditionalApplicationIdentifierTests.swift in Sources */,
 				6413187C1F023B0700F9C4DF /* GS1BarcodeAdvancedTests.swift in Sources */,
@@ -451,7 +467,7 @@
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.xremix.SwiftGS1Barcode;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -476,7 +492,7 @@
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.xremix.SwiftGS1Barcode;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
