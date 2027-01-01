@@ -567,6 +567,29 @@ public class GS1Barcode: NSObject, Barcode {
     }
     
     /**
+     All values in the order of the barcode. An identifier which appears twice is contained twice.
+     Data with an unknown identifier is skipped until the next separator, see issues.
+     Empty if the barcode is no GS1 barcode or only a product number.
+     */
+    public var elements: [GS1Element] {
+        return analyzer?.elements ?? []
+    }
+    
+    /**
+     Everything which is wrong (errors) or suspicious (warnings) in the barcode, in the order of the barcode.
+     Warnings don't make validate() fail. Empty if raw is nil.
+     */
+    public var issues: [GS1Issue] {
+        return analyzer?.issues ?? []
+    }
+    
+    private var analyzer: GS1Analyzer? {
+        guard let raw = raw, let data = rawWithoutSymbologyIdentifier else { return nil }
+        let builtIn = applicationIdentifiers.filter{ builtInKeys.contains($0.key) }.map{ ObjectIdentifier($0.value) }
+        return GS1Analyzer(data: data, hasSymbologyIdentifier: data != raw, identifiers: activeApplicationIdentifiers, builtIn: Set(builtIn))
+    }
+    
+    /**
      All errors of the barcode, or an empty array if it is valid.
      General errors come first, followed by the errors of the content, sorted by the application identifier
      */
@@ -574,6 +597,9 @@ public class GS1Barcode: NSObject, Barcode {
         guard let data = rawWithoutSymbologyIdentifier else { return [.barcodeNil] }
         // TODO check for whitespaces
         if raw == "" { return [.barcodeEmpty] }
+        
+        // A product number (EAN / UPC) is no GS1 barcode, even if it starts like an application identifier
+        if GS1Analyzer.isProductNumber(data) && analyzer?.issues.first?.kind == .plainProductNumber { return [.parseUnsucessfull] }
         
         var errors = [GS1BarcodeErrors.ValidationError]()
         // GS1 character set 82: letters, digits and !"%&'()*+,-./:;<=>?_ (# is part of character set 39, used by AI 8010)

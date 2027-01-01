@@ -37,6 +37,24 @@ public class GS1BarcodeParser: NSObject {
         return data!.substring(from: length)
     }
     
+    /** Parses the first six characters (YYMMDD) to a date, nil if it is not an existing date */
+    static func date(from value: String) -> Date? {
+        guard value.count >= 6,
+              let year = Int(value.substring(to: 2)).map({ Date.fullYear(fromTwoDigits: $0) }),
+              let month = Int(value.substring(2, length: 2)),
+              let day = Int(value.substring(4, length: 2)),
+              (1...12).contains(month) else { return nil }
+        // The day before the first of the next month
+        let lastDayOfMonth = Date.from(year: year, month: month + 1, day: 0)
+        // GS1: Day 00 stands for the last day of the month
+        if day == 0 {
+            return lastDayOfMonth
+        }
+        // Dates that don't exist (e.g. February 30th) are nil
+        let date = Date.from(year: year, month: month, day: day)
+        return day > 0 && date <= lastDayOfMonth ? date : nil
+    }
+    
     /** Parses and sets the data of the AI, based on it's  identifier */
     static func parseGS1ApplicationIdentifier(_ ai: GS1ApplicationIdentifier, data: String) throws{
         if printDebugOutput{
@@ -86,24 +104,7 @@ public class GS1BarcodeParser: NSObject {
         
         // Parsing aiData, based on the ai Type
         if ai.type == GS1ApplicationIdentifierType.Date{ // Check if type is a date type and if there are 6 more chars available
-            // Parsing the next 6 chars to a Date
-            if aiData.count >= 6{
-                let year = Int(aiData.substring(to: 2)).map{ Date.fullYear(fromTwoDigits: $0) }
-                let month = Int(aiData.substring(2, length: 2))
-                let day = Int(aiData.substring(4, length: 2))
-                if let year = year, let month = month, let day = day, (1...12).contains(month) {
-                    // The day before the first of the next month
-                    let lastDayOfMonth = Date.from(year: year, month: month + 1, day: 0)
-                    let date = Date.from(year: year, month: month, day: day)
-                    if day == 0 {
-                        // GS1: Day 00 stands for the last day of the month
-                        ai.dateValue = lastDayOfMonth
-                    }else if day > 0 && date <= lastDayOfMonth {
-                        // Dates that don't exist (e.g. February 30th) stay nil
-                        ai.dateValue = date
-                    }
-                }
-            }
+            ai.dateValue = date(from: aiData)
         }else if ai.type == GS1ApplicationIdentifierType.Numeric{ // Parsing value to Integer
             ai.intValue = Int(aiData)
         }else if ai.type == GS1ApplicationIdentifierType.NumericDouble{
